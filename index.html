@@ -27,7 +27,7 @@
   --edge:max(clamp(1.25rem,4vw,6rem),50vw - 42rem); --gap:clamp(1.25rem,2.4vw,2.5rem); --space:clamp(5rem,10vw,9.5rem);
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
 body{overflow-x:clip;overflow-wrap:anywhere;background:var(--morning);color:var(--ink);font:400 clamp(1.0625rem,1rem + .25vw,1.25rem)/1.55 var(--body)}
 h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
 h2{font-size:clamp(2rem,4.3vw,4rem)}
@@ -46,27 +46,50 @@ a:hover{text-decoration-thickness:3px}
 .more{font-weight:650}
 
 /* opening: first light at the end of an on-call night */
-.open{min-height:100svh;display:flex;flex-direction:column;padding:clamp(1.25rem,2.2vw,2rem) var(--edge) 3rem;color:var(--white);background:var(--night) url(dawn-wide.jpg) center/100% 100% no-repeat}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 2rem}
+.open{min-height:100svh;display:flex;flex-direction:column;padding:5rem var(--edge) clamp(1.75rem,4svh,3rem);color:var(--white);background:var(--night) url(dawn-wide.jpg) center/100% 100% no-repeat}
+.top{position:fixed;inset:0 0 auto;z-index:1;color:var(--white);background:var(--night);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 2rem;padding:.7rem var(--edge)}
+@supports (animation-timeline:scroll()){
+  .top{animation:bar linear both;animation-timeline:scroll();animation-range:0 18rem}
+  @keyframes bar{0%,35%{background:transparent}100%{background:var(--night)}}
+}
 .top>a{font-family:var(--head);font-weight:700;font-size:1.2em;text-decoration:none}
 .top ul{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem}
 .top li a{display:block;padding-block:.4rem;text-decoration:none}
 .top a:hover{text-decoration:underline}
-h1{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.96;letter-spacing:-.035em;max-width:11.5em;margin-top:clamp(3rem,9svh,7rem)}
+h1{font-size:clamp(2.7rem,5.5vw,5.75rem);line-height:.98;letter-spacing:-.035em;max-width:15em;margin-top:clamp(1.5rem,8svh,6rem)}
 .open p{margin:1.6rem 0 2rem;max-width:29rem;font-size:1.12em}
 .button{display:inline-block;align-self:flex-start;background:var(--amber);color:var(--night);font-weight:700;text-decoration:none;padding:.85em 1.35em;border-radius:.5em;transition:transform .2s cubic-bezier(.23,1,.32,1)}
 .button:hover{transform:scale(1.025)}
 .button:active{transform:scale(.97)}
+.facts{margin-top:auto;padding-top:3rem;display:flex;flex-wrap:wrap;gap:1.25rem clamp(2rem,5vw,5rem)}
+.facts li{max-width:13rem;line-height:1.35}
+.facts b{display:block;font:700 clamp(1.6rem,2.4vw,2.25rem)/1.1 var(--head);letter-spacing:-.025em;margin-bottom:.25rem}
 
-.about h2{grid-column:1/11}
-.about div{grid-column:6/13}
+.about h2{grid-column:1/7}
+.about div{grid-column:7/13;padding-top:.5rem}
 
 .work h2{grid-column:1/9}
-.work dl{grid-column:1/13;margin-top:clamp(1rem,2vw,2rem);display:grid;gap:clamp(1.75rem,3.2vw,3rem)}
-.work dl div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.4rem var(--gap);align-items:baseline}
-.work dt{grid-column:1/6}
-.work dd{grid-column:6/13}
-.work dt{font:700 clamp(1.6rem,3.1vw,2.9rem)/1.05 var(--head);letter-spacing:-.025em;color:var(--ember)}
+.tiles{grid-column:1/-1;margin-top:clamp(.5rem,2vw,1.5rem);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(.75rem,1.2vw,1.25rem)}
+.tiles article{grid-column:span 4;border-radius:1.25rem;padding:clamp(1.4rem,2.2vw,2.25rem);background:var(--white);display:flex;flex-direction:column;min-height:16rem}
+.tiles p{margin-top:auto;padding-top:1.5rem;max-width:32rem}
+.tiles .t-hours{grid-column:span 7;color:var(--white);background:linear-gradient(90deg,var(--night) 38%,transparent 72%),url(dawn-wide.jpg) 100% 62%/cover var(--night);min-height:25rem}
+.t-hours h3 span{display:block;font-size:clamp(5.5rem,13vw,12rem);line-height:.82;letter-spacing:-.06em;margin-bottom:.12em}
+.t-hours p{max-width:24rem}
+.tiles .t-triage{grid-column:span 5}
+.t-triage ol{margin-top:1.75rem;display:grid;gap:1.4rem}
+.t-triage li{position:relative;padding-left:2.4rem;font-weight:600}
+.t-triage li::before{content:"";position:absolute;left:0;top:.2em;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--ember)}
+.t-triage li:nth-child(2)::before{background:var(--amber)}
+.t-triage li:nth-child(3)::before{background:var(--night)}
+.t-triage li:not(:last-child)::after{content:"";position:absolute;left:.5rem;top:1.75em;height:calc(100% - .55em);width:.15rem;background:var(--mist)}
+.t-triage p{color:var(--ink-soft)}
+.tiles .t-helm{grid-column:span 5;background:var(--plum);color:var(--white)}
+.t-helm svg{width:min(100%,20rem);margin-top:2rem}
+.tiles .t-data{grid-column:span 7;background:var(--light)}
+.t-data h3{font-size:clamp(1.75rem,3.6vw,3.4rem);line-height:1.02}
+.t-data h3 span{color:#a03a36}
+.tiles .t-cost{background:var(--amber)}
+.tiles .t-tf{background:var(--night);color:var(--white)}
 
 .release>div:first-child{grid-column:1/9}
 .release>div:first-child p{margin-top:1.4rem}
@@ -80,7 +103,10 @@ h1{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.96;letter-spacing:-.035em;max
 .read b::before{content:"";width:1.4em;height:4px;border-radius:2px;background:var(--ember)}
 .read .good b::before{background:var(--ink)}
 .read output{display:block;color:var(--ink-soft);min-height:3.1em}
-.chart label{display:block;font-weight:650;margin-top:1rem}
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem;margin-top:1.25rem}
+.play button{font:700 1em/1 var(--body);color:var(--white);background:var(--ink);border:0;border-radius:.5em;padding:.85em 1.2em;min-width:min(11em,100%);max-width:100%;cursor:pointer}
+.play button:hover{background:var(--ember)}
+.play label{font-weight:600;font-variant-numeric:tabular-nums}
 .chart input{display:block;width:calc(92% + 16px);margin:.6rem 0 0 calc(7% - 8px);height:1.75rem;accent-color:var(--ember);cursor:grab}
 .note{font-size:1rem;color:var(--ink-soft);margin-top:1rem;max-width:46rem}
 .release>.note{grid-column:1/13;margin:0}
@@ -107,7 +133,7 @@ h1{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.96;letter-spacing:-.035em;max
 .score p{color:var(--white-soft)}
 
 .parts>h2{grid-column:1/11}
-.part{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem var(--gap);align-items:center;margin-top:clamp(1.5rem,4vw,4rem)}
+.part{grid-column:1/13;background:var(--white);border-radius:1.25rem;padding:clamp(1.4rem,3.2vw,3.25rem);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem var(--gap);align-items:center}
 .part>div:first-child{grid-column:1/6}
 .part>div:first-child p{margin-top:.9rem}
 .part>:last-child{grid-column:7/13}
@@ -130,7 +156,8 @@ h1{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.96;letter-spacing:-.035em;max
 .home li b{color:var(--white)}
 
 .jobs h2{grid-column:1/9}
-.jobs ol{grid-column:1/13;margin-top:1rem;display:grid;gap:clamp(2.25rem,4vw,3.75rem)}
+.jobs ol{grid-column:1/13;margin-top:1rem;display:grid;gap:clamp(1.5rem,2.6vw,2.5rem)}
+.jobs li+li{border-top:1px solid var(--mist);padding-top:clamp(1.5rem,2.6vw,2.5rem)}
 .jobs li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.4rem var(--gap);align-items:baseline}
 .jobs time{grid-column:1/3}
 .jobs li div{grid-column:3/7}
@@ -138,23 +165,34 @@ h1{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.96;letter-spacing:-.035em;max
 .jobs time{color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .tools h2{grid-column:1/5}
 .tools dl{grid-column:5/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem var(--gap)}
-.tools dt{font-weight:700}
-.end{background:var(--amber);margin-top:var(--space);padding-block:clamp(4rem,8vw,7.5rem)}
-.end h2{grid-column:1/6}
-.end div{grid-column:6/13}
-.end ul{font:600 clamp(1.25rem,2.5vw,2.1rem)/1.2 var(--head);letter-spacing:-.015em;display:grid;gap:.75em}
+.tools dt{font-weight:700;margin-bottom:.6rem}
+.tools dd ul{display:flex;flex-wrap:wrap;gap:.45rem}
+.tools dd li{background:var(--white);border-radius:.45em;padding:.25em .7em}
+.end{color:var(--white);background:var(--night) url(dawn-wide.jpg) center/100% 100%;margin-top:var(--space);padding-block:clamp(4rem,9vw,8rem) clamp(9rem,17vw,16rem)}
+.end h2{grid-column:1/13;font-size:clamp(2.75rem,6.5vw,6.5rem)}
+.end div{grid-column:1/13}
+.end ul{font:600 clamp(1.25rem,2.3vw,2rem)/1.2 var(--head);letter-spacing:-.015em;display:grid;gap:.75em}
 .end li a{overflow-wrap:anywhere}
 .end p{margin-top:2rem}
 
 @media (max-width:820px){
-  .open{min-height:max(100svh,54rem);background-image:url(dawn-phone.jpg);background-size:100% 100%}
+  .top{position:absolute;animation:none;background:none;padding-block:1rem}
+  .top .wide{display:none}
+  .open{padding-top:7rem;min-height:max(100svh,58rem);background-image:url(dawn-phone.jpg);background-size:100% 100%}
   .top ul{gap:.2rem 1.25rem}
-  h1{font-size:clamp(2.5rem,11.5vw,4.5rem);margin-top:2.25rem}
+  h1{font-size:clamp(2.5rem,11.5vw,4.5rem);margin-top:.75rem}
+  .facts{display:grid;gap:.9rem}
+  .facts li{max-width:none}
+  .facts b{display:inline;font-size:1.35rem;margin-right:.35rem}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tiles article,.tiles .t-hours{grid-column:1/-1!important;min-height:0}
+  .tiles .t-hours{min-height:25rem;background:linear-gradient(var(--night) 34%,transparent 47%,transparent 50%,var(--night) 65%),url(dawn-wide.jpg) 85% 100%/auto 165% var(--night)}
+  .end{background-image:url(dawn-phone.jpg);padding-bottom:22rem}
   .open p{margin:1.1rem 0 1.4rem}
   .band>*,.part>*,.part.flip>*{grid-column:1/-1!important}
   .part.flip>div:first-child{order:0}
-  .band,.part,.work dl div,.jobs li,.score{grid-template-columns:minmax(0,1fr)}
-  .work dl div>*,.jobs li>*{grid-column:1/-1!important}
+  .band,.part,.jobs li,.score{grid-template-columns:minmax(0,1fr)}
+  .jobs li>*{grid-column:1/-1!important}
   .home ol{margin-top:1rem}
   .chart text{font-size:26px}
 }
@@ -163,21 +201,34 @@ h1{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.96;letter-spacing:-.035em;max
   .chart text{font-size:36px}
   .read output{min-height:0}
 }
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .tiles article,.chart,.part,.gate,.jobs li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    @keyframes rise{from{opacity:.25;transform:translateY(2.5rem)}}
+    .bars i{transform-origin:0 50%;animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes grow{from{transform:scaleX(0)}}
+  }
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a href="#top">Kirubakaran Kannan</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li class="wide"><a href="#tools">Tools</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</header>
 <div class="open" id="top">
-  <header class="top">
-    <a href="#top">Kirubakaran Kannan</a>
-    <nav aria-label="Main"><ul>
-      <li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
-    </ul></nav>
-  </header>
   <h1>I build cloud platforms that recover when things break</h1>
   <p>Senior infrastructure and platform engineer in the Netherlands, working on AWS, Kubernetes and AI agents.</p>
   <a class="button" href="https://www.linkedin.com/in/kirubakaran-kannan">Message me on LinkedIn</a>
+  <ul class="facts">
+    <li><b>11+ years</b> from test automation to platforms</li>
+    <li><b>20+ hours</b> of manual work saved a month</li>
+    <li><b>47 seconds</b> for my demo pipeline to undo a broken release</li>
+  </ul>
 </div>
 
 <main id="main">
@@ -192,15 +243,19 @@ h1{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.96;letter-spacing:-.035em;max
 
   <section class="band work" id="work">
     <h2>What I’ve improved at work</h2>
-    <dl>
-      <div><dt>20+ hours saved a month</dt><dd><p>AI agents review pull requests, write release manifests, start smoke tests and query dashboards. The hours are my estimate.</p></dd></div>
-      <div><dt>A first diagnosis for alerts</dt><dd><p>I built an Alert Triage MCP Server on Amazon Bedrock. Fixed checks look for the root cause, a model recommends a fix, and it goes to a person when it’s unsure.</p></dd></div>
-      <div><dt>One Helm chart, many applications</dt><dd><p>I wrote a generic chart and the GitHub Actions pipeline around it, so different applications ship the same way.</p></dd></div>
-      <div><dt>Database upgrades with no downtime</dt><dd><p>That covers production PostgreSQL on RDS and DynamoDB. I also designed and worked on disaster recovery programs.</p></dd></div>
-      <div><dt>Lower compute cost</dt><dd><p>I right-sized EKS and EC2, automated instance rotation, and used Karpenter and KEDA so capacity follows demand.</p></dd></div>
-      <div><dt>Less alert noise</dt><dd><p>I worked with platform and application teams on SLIs, thresholds, error budgets and escalation paths.</p></dd></div>
-      <div><dt>Every cloud resource in Terraform</dt><dd><p>I deployed production on EKS from scratch, with reusable modules, multi-account networks joined by Transit Gateways, and company rules enforced by Cloud Custodian.</p></dd></div>
-    </dl>
+    <div class="tiles">
+      <article class="t-hours"><h3><span>20+</span> hours saved a month</h3><p>AI agents review pull requests, write release manifests, start smoke tests and query dashboards. The hours are my estimate.</p></article>
+      <article class="t-triage"><h3>A first diagnosis for alerts</h3>
+        <ol><li>Fixed checks look for the root cause</li><li>A model recommends a fix</li><li>A person takes over when it’s unsure</li></ol>
+        <p>My Alert Triage MCP Server, running on Amazon Bedrock.</p></article>
+      <article class="t-helm"><h3>One Helm chart, many applications</h3>
+        <svg viewBox="0 0 320 130" aria-hidden="true"><g fill="none" stroke="#f8a468" stroke-width="2.5"><path d="M92 65H150M150 65C185 65 180 19 214 19M150 65H214M150 65C185 65 180 111 214 111"/></g><rect y="37" width="92" height="56" rx="10" fill="#f8a468"/><text x="46" y="72" text-anchor="middle" font-size="20" font-weight="700" fill="#141b2e">Helm</text><g fill="#fff"><rect x="214" y="2" width="34" height="34" rx="8"/><rect x="250" y="2" width="34" height="34" rx="8" opacity=".75"/><rect x="286" y="2" width="34" height="34" rx="8" opacity=".5"/><rect x="214" y="48" width="34" height="34" rx="8"/><rect x="250" y="48" width="34" height="34" rx="8" opacity=".75"/><rect x="286" y="48" width="34" height="34" rx="8" opacity=".5"/><rect x="214" y="94" width="34" height="34" rx="8"/><rect x="250" y="94" width="34" height="34" rx="8" opacity=".75"/><rect x="286" y="94" width="34" height="34" rx="8" opacity=".5"/></g></svg>
+        <p>I wrote a generic chart and the GitHub Actions pipeline around it, so different applications ship the same way.</p></article>
+      <article class="t-data"><h3>Database upgrades with <span>no downtime</span></h3><p>That covers production PostgreSQL on RDS and DynamoDB. I also designed and worked on disaster recovery programs.</p></article>
+      <article class="t-cost"><h3>Lower compute cost</h3><p>I right-sized EKS and EC2, automated instance rotation, and used Karpenter and KEDA so capacity follows demand.</p></article>
+      <article class="t-noise"><h3>Less alert noise</h3><p>I worked with platform and application teams on SLIs, thresholds, error budgets and escalation paths.</p></article>
+      <article class="t-tf"><h3>Every cloud resource in Terraform</h3><p>I deployed production on EKS from scratch, with reusable modules, networks across accounts, and company rules enforced by Cloud Custodian.</p></article>
+    </div>
   </section>
 
   <section class="band release" id="projects">
@@ -211,8 +266,8 @@ h1{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.96;letter-spacing:-.035em;max
     </div>
     <div class="chart">
       <div class="read">
-        <div class="bad"><b>Broken release</b><output id="bad" for="t">Rolled back after 47 seconds. All traffic is on the old version.</output></div>
-        <div class="good"><b>Healthy release</b><output id="good" for="t">Has 20% of the traffic while the checks run.</output></div>
+        <div class="bad"><b>Broken release</b><output id="bad" for="t" aria-live="off">Rolled back after 47 seconds. All traffic is on the old version.</output></div>
+        <div class="good"><b>Healthy release</b><output id="good" for="t" aria-live="off">Has 20% of the traffic while the checks run.</output></div>
       </div>
       <svg viewBox="0 0 1000 330" role="img" aria-label="Share of traffic on the new version over time. The healthy release goes from 20% to 50%, 80% and 100% in about two and a half minutes. The broken release stays at 20% and drops to 0 after 47 seconds.">
         <g stroke="#dde3ee" stroke-width="1.5"><path d="M70 20H990M70 150H990"/></g><path d="M70 280H990" stroke="#98a3ba" stroke-width="1.5"/>
@@ -223,7 +278,7 @@ h1{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.96;letter-spacing:-.035em;max
         <g text-anchor="middle"><text x="70" y="318">0 s</text><text x="415" y="318">60 s</text><text x="760" y="318">120 s</text></g>
         <path id="now" d="M340.25 8V280" stroke="#465069" stroke-width="2" stroke-dasharray="3 6"/>
       </svg>
-      <label for="t">Drag through the release: <span id="sec">47 seconds</span></label>
+      <div class="play"><button type="button" id="play">Play the release</button><label for="t">or drag: <span id="sec">47 seconds</span></label></div>
       <input id="t" type="range" min="0" max="160" value="47">
     </div>
     <p class="note">The rollback time is from a recorded local run with 29% errors against a 5% limit. The healthy steps follow the configured pauses. A blue-green version stops the same release in 53 seconds, before any user reaches it. GitHub Actions repeats both tests on a temporary cluster.</p>
@@ -317,12 +372,12 @@ WHERE resolved_at IS NOT NULL
   <section class="band tools" id="tools">
     <h2>Tools I work with</h2>
     <dl>
-      <div><dt>Cloud and containers</dt><dd class="soft">AWS, EKS, Kubernetes, Helm, Karpenter, KEDA, Docker, Podman</dd></div>
-      <div><dt>Infrastructure as code</dt><dd class="soft">Terraform, CloudFormation, Ansible, Cloud Custodian</dd></div>
-      <div><dt>Delivery</dt><dd class="soft">GitHub Actions, Argo Rollouts, Jenkins, Python, Shell</dd></div>
-      <div><dt>Networking</dt><dd class="soft">VPC, Transit Gateway, Route 53, Cloudflare</dd></div>
-      <div><dt>Monitoring</dt><dd class="soft">New Relic, Prometheus, OpenTelemetry, Datadog, CloudWatch</dd></div>
-      <div><dt>AI for operations</dt><dd class="soft">MCP servers, Amazon Bedrock, LangGraph, Langfuse, Ollama, Claude Code</dd></div>
+      <div><dt>Cloud and containers</dt><dd><ul><li>AWS</li><li>EKS</li><li>Kubernetes</li><li>Helm</li><li>Karpenter</li><li>KEDA</li><li>Docker</li><li>Podman</li></ul></dd></div>
+      <div><dt>Infrastructure as code</dt><dd><ul><li>Terraform</li><li>CloudFormation</li><li>Ansible</li><li>Cloud Custodian</li></ul></dd></div>
+      <div><dt>Delivery</dt><dd><ul><li>GitHub Actions</li><li>Argo Rollouts</li><li>Jenkins</li><li>Python</li><li>Shell</li></ul></dd></div>
+      <div><dt>Networking</dt><dd><ul><li>VPC</li><li>Transit Gateway</li><li>Route 53</li><li>Cloudflare</li></ul></dd></div>
+      <div><dt>Monitoring</dt><dd><ul><li>New Relic</li><li>Prometheus</li><li>OpenTelemetry</li><li>Datadog</li><li>CloudWatch</li></ul></dd></div>
+      <div><dt>AI for operations</dt><dd><ul><li>MCP servers</li><li>Amazon Bedrock</li><li>LangGraph</li><li>Langfuse</li><li>Ollama</li><li>Claude Code</li></ul></dd></div>
     </dl>
   </section>
 
@@ -334,13 +389,15 @@ WHERE resolved_at IS NOT NULL
         <li><a href="mailto:kirubakaran.kannan1@gmail.com">kirubakaran.kannan1@gmail.com</a></li>
         <li><a href="https://github.com/kirubakarankan">github.com/kirubakarankan</a></li>
       </ul>
-      <p>I speak Tamil, English and some Dutch.</p>
+      <p>I’m in the Netherlands and speak Tamil, English and some Dutch.</p>
     </div>
   </section>
 </main>
 <script>
 const t = document.getElementById("t"), $ = id => document.getElementById(id);
-t.addEventListener("input", () => {
+let run = 0;
+const stop = () => { cancelAnimationFrame(run); run = 0; $("play").textContent = "Play the release"; };
+const show = () => {
   const s = +t.value, x = 70 + s * 5.75;
   $("sec").textContent = s + (s === 1 ? " second" : " seconds");
   $("now").setAttribute("d", `M${x} 8V280`);
@@ -351,6 +408,19 @@ t.addEventListener("input", () => {
     : s < 120 ? "Passed so far, so it has 50% of the traffic."
     : s < 150 ? "Passed so far, so it has 80% of the traffic."
     : "Fully released, with 100% of the traffic.";
+};
+t.addEventListener("input", () => { stop(); show(); });
+$("play").addEventListener("click", () => {
+  if (run) return stop();
+  const from = performance.now();
+  $("play").textContent = "Stop";
+  const step = now => {
+    t.value = Math.min(160, (now - from) / 50);
+    show();
+    if (+t.value >= 160) return stop();
+    run = requestAnimationFrame(step);
+  };
+  run = requestAnimationFrame(step);
 });
 </script>
 </body>
