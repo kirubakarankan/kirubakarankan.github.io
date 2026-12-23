@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirubakaran Kannan, infrastructure and platform engineer</title>
+<meta name="description" content="Senior infrastructure and platform engineer in the Netherlands. AWS, Kubernetes, Terraform, and AI agents that ask before they act.">
+<meta name="theme-color" content="#141b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z' fill='%23141b2e'/%3E%3Cpath d='M4 21a12 12 0 0 1 24 0z' fill='%23f8a468'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Figtree";src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --night:#141b2e; --plum:#3b2a49; --ember:#b84a45; --amber:#f8a468; --light:#ffdcae;
+  --morning:#f3f5fa; --mist:#dde3ee; --ink:#141b2e; --ink-soft:#465069; --white:#fff; --white-soft:#c9cfde;
+  --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif; --code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --edge:max(clamp(1.25rem,4vw,6rem),50vw - 42rem); --gap:clamp(1.25rem,2.4vw,2.5rem); --space:clamp(5rem,10vw,9.5rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;overflow-wrap:anywhere;background:var(--morning);color:var(--ink);font:400 clamp(1.0625rem,1rem + .25vw,1.25rem)/1.55 var(--body)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.3vw,4rem)}
+h3{font-size:clamp(1.5rem,2.5vw,2.25rem);line-height:1.1}
+p{text-wrap:pretty;max-width:38rem}
+p+p{margin-top:1em}
+ul,ol,dl{list-style:none;padding:0}
+dd{margin:0}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:3px}
+.skip{position:absolute;left:-999rem}
+.skip:focus{left:1rem;top:1rem;z-index:2;background:var(--white);color:var(--ink);padding:.6rem 1rem}
+.band{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding:var(--space) var(--edge) 0}
+.soft{color:var(--ink-soft)}
+.more{font-weight:650}
+
+/* opening: first light at the end of an on-call night */
+.open{min-height:100svh;display:flex;flex-direction:column;padding:clamp(1.25rem,2.2vw,2rem) var(--edge) 3rem;color:var(--white);background:var(--night) url(dawn-wide.jpg) center/100% 100% no-repeat}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 2rem}
+.top>a{font-family:var(--head);font-weight:700;font-size:1.2em;text-decoration:none}
+.top ul{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem}
+.top li a{display:block;padding-block:.4rem;text-decoration:none}
+.top a:hover{text-decoration:underline}
+h1{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.96;letter-spacing:-.035em;max-width:11.5em;margin-top:clamp(3rem,9svh,7rem)}
+.open p{margin:1.6rem 0 2rem;max-width:29rem;font-size:1.12em}
+.button{display:inline-block;align-self:flex-start;background:var(--amber);color:var(--night);font-weight:700;text-decoration:none;padding:.85em 1.35em;border-radius:.5em;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.button:hover{transform:scale(1.025)}
+.button:active{transform:scale(.97)}
+
+.about h2{grid-column:1/11}
+.about div{grid-column:6/13}
+
+.work h2{grid-column:1/9}
+.work dl{grid-column:1/13;margin-top:clamp(1rem,2vw,2rem);display:grid;gap:clamp(1.75rem,3.2vw,3rem)}
+.work dl div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.4rem var(--gap);align-items:baseline}
+.work dt{grid-column:1/6}
+.work dd{grid-column:6/13}
+.work dt{font:700 clamp(1.6rem,3.1vw,2.9rem)/1.05 var(--head);letter-spacing:-.025em;color:var(--ember)}
+
+.release>div:first-child{grid-column:1/9}
+.release>div:first-child p{margin-top:1.4rem}
+.chart{grid-column:1/13;background:var(--white);border-radius:1rem;padding:clamp(1.1rem,2.6vw,2.5rem);min-width:0}
+.chart svg{display:block;width:100%;height:auto;overflow:visible;margin-top:1.25rem}
+.chart path{vector-effect:non-scaling-stroke}
+.chart text{font:400 15px var(--body);fill:var(--ink-soft)}
+.chart .name{font-weight:700;fill:var(--ink)}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:.5rem var(--gap)}
+.read b{display:flex;align-items:center;gap:.5em;font-weight:700}
+.read b::before{content:"";width:1.4em;height:4px;border-radius:2px;background:var(--ember)}
+.read .good b::before{background:var(--ink)}
+.read output{display:block;color:var(--ink-soft);min-height:3.1em}
+.chart label{display:block;font-weight:650;margin-top:1rem}
+.chart input{display:block;width:calc(92% + 16px);margin:.6rem 0 0 calc(7% - 8px);height:1.75rem;accent-color:var(--ember);cursor:grab}
+.note{font-size:1rem;color:var(--ink-soft);margin-top:1rem;max-width:46rem}
+.release>.note{grid-column:1/13;margin:0}
+
+.agent{background:var(--night);color:var(--white);margin-top:var(--space);padding-bottom:var(--space)}
+.agent>div:first-child{grid-column:1/7}
+.agent>div:first-child p{margin-top:1.4rem;color:var(--white-soft)}
+.agent .more{color:var(--white)!important}
+.gate{grid-column:7/13;border:0;padding:0;min-width:0}
+.gate legend{font-weight:700;font-size:1.15em;padding:0;margin-bottom:.8rem}
+.say{font:400 clamp(.9rem,.8rem + .3vw,1.05rem)/1.6 var(--code);background:#0b1020;border-radius:.8rem;padding:1.2rem 1.3rem;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--white-soft)}
+.say b{color:var(--amber);font-weight:600}
+.say span{color:var(--white)}
+.picks{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.picks label{position:relative;cursor:pointer;padding:.65em 1.05em;border-radius:.5em;background:var(--plum);font-weight:650}
+.picks label:has(:checked){background:var(--amber);color:var(--night)}
+.picks label:has(:focus-visible){outline:3px solid var(--white);outline-offset:3px}
+.picks input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.gate [data-if]{display:none}
+.gate:has([value=approve]:checked) [data-if=approve],.gate:has([value=reject]:checked) [data-if=reject],.gate:has([value=close]:checked) [data-if=close]{display:block}
+.gate .note{color:var(--white-soft)}
+.score{grid-column:1/13;display:grid;grid-template-columns:auto 1fr;gap:.5rem clamp(1.25rem,3vw,3rem);align-items:center;margin-top:clamp(1rem,3vw,3rem)}
+.score strong{font:700 clamp(4rem,11vw,10rem)/.85 var(--head);letter-spacing:-.05em;color:var(--amber)}
+.score p{color:var(--white-soft)}
+
+.parts>h2{grid-column:1/11}
+.part{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem var(--gap);align-items:center;margin-top:clamp(1.5rem,4vw,4rem)}
+.part>div:first-child{grid-column:1/6}
+.part>div:first-child p{margin-top:.9rem}
+.part>:last-child{grid-column:7/13}
+.part.flip>div:first-child{grid-column:8/13;order:2}
+.part.flip>:last-child{grid-column:1/7}
+.bars li{display:grid;grid-template-columns:10.5rem 1fr;gap:.2rem 1rem;align-items:center;padding-block:.45rem}
+.bars div{display:flex;align-items:center;gap:.6rem}
+.bars i{height:1.5rem;width:calc((100% - 4.8rem)*var(--v));min-width:2px;background:#98a3ba;border-radius:0 4px 4px 0}
+.bars .best i{background:var(--ember)}
+.bars b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sql{background:var(--night);color:var(--white)}
+
+.home{background:var(--plum);color:var(--white);margin-top:var(--space);padding-bottom:var(--space)}
+.home h2{grid-column:1/11}
+.home>div{grid-column:1/7}
+.home p{color:#e0d6e6}
+.home ol{grid-column:8/13;border-left:3px solid var(--amber);padding-left:1.5rem;display:grid;gap:1.1rem;align-self:start}
+.home li b{display:block;font:700 1.3em/1.2 var(--head)}
+.home li{color:#e0d6e6}
+.home li b{color:var(--white)}
+
+.jobs h2{grid-column:1/9}
+.jobs ol{grid-column:1/13;margin-top:1rem;display:grid;gap:clamp(2.25rem,4vw,3.75rem)}
+.jobs li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.4rem var(--gap);align-items:baseline}
+.jobs time{grid-column:1/3}
+.jobs li div{grid-column:3/7}
+.jobs li>p{grid-column:7/13}
+.jobs time{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.tools h2{grid-column:1/5}
+.tools dl{grid-column:5/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem var(--gap)}
+.tools dt{font-weight:700}
+.end{background:var(--amber);margin-top:var(--space);padding-block:clamp(4rem,8vw,7.5rem)}
+.end h2{grid-column:1/6}
+.end div{grid-column:6/13}
+.end ul{font:600 clamp(1.25rem,2.5vw,2.1rem)/1.2 var(--head);letter-spacing:-.015em;display:grid;gap:.75em}
+.end li a{overflow-wrap:anywhere}
+.end p{margin-top:2rem}
+
+@media (max-width:820px){
+  .open{min-height:max(100svh,54rem);background-image:url(dawn-phone.jpg);background-size:100% 100%}
+  .top ul{gap:.2rem 1.25rem}
+  h1{font-size:clamp(2.5rem,11.5vw,4.5rem);margin-top:2.25rem}
+  .open p{margin:1.1rem 0 1.4rem}
+  .band>*,.part>*,.part.flip>*{grid-column:1/-1!important}
+  .part.flip>div:first-child{order:0}
+  .band,.part,.work dl div,.jobs li,.score{grid-template-columns:minmax(0,1fr)}
+  .work dl div>*,.jobs li>*{grid-column:1/-1!important}
+  .home ol{margin-top:1rem}
+  .chart text{font-size:26px}
+}
+@media (max-width:520px){
+  .bars li,.tools dl,.read{grid-template-columns:1fr}
+  .chart text{font-size:36px}
+  .read output{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="open" id="top">
+  <header class="top">
+    <a href="#top">Kirubakaran Kannan</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </header>
+  <h1>I build cloud platforms that fail safely</h1>
+  <p>Senior infrastructure and platform engineer in the Netherlands, working on AWS, Kubernetes and AI agents.</p>
+  <a class="button" href="https://www.linkedin.com/in/kirubakaran-kannan">Message me on LinkedIn</a>
+</div>
+
+<main id="main">
+  <section class="band about" id="about">
+    <h2>I like automation that knows when to stop</h2>
+    <div>
+      <p>A bad release should undo itself. An AI agent should ask before it changes anything. That idea runs through my work and the projects I build in my own time.</p>
+      <p>I started in test automation in 2015 and moved to cloud infrastructure in 2017. Today I work on production AWS at Elsevier in Amsterdam: Kubernetes, Terraform, networking and databases. I’m also part of the on-call rotation, so I live with what I build.</p>
+      <p>When something breaks, I lead it through root cause, fix and post-mortem. Then I tune the alert, write the runbook or automate the fix so it doesn’t come back.</p>
+    </div>
+  </section>
+
+  <section class="band work" id="work">
+    <h2>What I’ve improved at work</h2>
+    <dl>
+      <div><dt>20+ hours saved a month</dt><dd><p>AI agents review pull requests, write release manifests, start smoke tests and query dashboards. The hours are my estimate.</p></dd></div>
+      <div><dt>A first diagnosis for alerts</dt><dd><p>I built an Alert Triage MCP Server on Amazon Bedrock. Fixed checks look for the root cause, a model recommends a fix, and it goes to a person when it’s unsure.</p></dd></div>
+      <div><dt>One Helm chart, many applications</dt><dd><p>I wrote a generic chart and the GitHub Actions pipeline around it, so different applications ship the same way.</p></dd></div>
+      <div><dt>Database upgrades with no downtime</dt><dd><p>That covers production PostgreSQL on RDS and DynamoDB. I also designed and worked on disaster recovery programs.</p></dd></div>
+      <div><dt>Lower compute cost</dt><dd><p>I right-sized EKS and EC2, automated instance rotation, and used Karpenter and KEDA so capacity follows demand.</p></dd></div>
+      <div><dt>Less alert noise</dt><dd><p>I worked with platform and application teams on SLIs, thresholds, error budgets and escalation paths.</p></dd></div>
+      <div><dt>Every cloud resource in Terraform</dt><dd><p>I deployed production on EKS from scratch, with reusable modules, multi-account networks joined by Transit Gateways, and company rules enforced by Cloud Custodian.</p></dd></div>
+    </dl>
+  </section>
+
+  <section class="band release" id="projects">
+    <div>
+      <h2>A broken release that rolls itself back in 47 seconds</h2>
+      <p>I built this pipeline with Argo Rollouts and Prometheus. A new version starts with 20% of the traffic while its errors and response times are checked. The broken one never gets further.</p>
+      <p><a class="more" href="https://github.com/kirubakarankan/deployment_pipeline">See the deployment pipeline on GitHub</a></p>
+    </div>
+    <div class="chart">
+      <div class="read">
+        <div class="bad"><b>Broken release</b><output id="bad" for="t">Rolled back after 47 seconds. All traffic is on the old version.</output></div>
+        <div class="good"><b>Healthy release</b><output id="good" for="t">Has 20% of the traffic while the checks run.</output></div>
+      </div>
+      <svg viewBox="0 0 1000 330" role="img" aria-label="Share of traffic on the new version over time. The healthy release goes from 20% to 50%, 80% and 100% in about two and a half minutes. The broken release stays at 20% and drops to 0 after 47 seconds.">
+        <g stroke="#dde3ee" stroke-width="1.5"><path d="M70 20H990M70 150H990"/></g><path d="M70 280H990" stroke="#98a3ba" stroke-width="1.5"/>
+        <g text-anchor="end"><text x="58" y="26">100%</text><text x="58" y="156">50%</text><text x="58" y="286">0</text></g>
+        <path d="M70 280V228H415V150H760V72H932.5V20H990" fill="none" stroke="#141b2e" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M70 280V228H340.25V280" fill="none" stroke="#b84a45" stroke-width="4" stroke-linejoin="round"/>
+        <text class="name" x="432" y="140">Healthy</text><text class="name" x="352" y="270">Broken</text>
+        <g text-anchor="middle"><text x="70" y="318">0 s</text><text x="415" y="318">60 s</text><text x="760" y="318">120 s</text></g>
+        <path id="now" d="M340.25 8V280" stroke="#465069" stroke-width="2" stroke-dasharray="3 6"/>
+      </svg>
+      <label for="t">Drag through the release: <span id="sec">47 seconds</span></label>
+      <input id="t" type="range" min="0" max="160" value="47">
+    </div>
+    <p class="note">The rollback time is from a recorded local run with 29% errors against a 5% limit. The healthy steps follow the configured pauses. A blue-green version stops the same release in 53 seconds, before any user reaches it. GitHub Actions repeats both tests on a temporary cluster.</p>
+  </section>
+
+  <section class="band agent">
+    <div>
+      <h2>An on-call agent that can’t act without approval</h2>
+      <p>It reads runbooks, looks up deploys and proposes a rollback. Then it waits. The model can suggest anything, but ordinary code decides what may run, and a person says yes or no.</p>
+      <p>If the program crashes while it’s waiting, the request is still there when it comes back.</p>
+      <p><a class="more" href="https://github.com/kirubakarankan/sre-copilot-agents">See the on-call agent on GitHub</a></p>
+    </div>
+    <fieldset class="gate">
+      <legend>The agent wants to roll back. You decide.</legend>
+      <div class="say"><b>APPROVAL NEEDED:</b> rollback_deployment
+service: payments-api
+to_version: v5.3.0</div>
+      <div class="picks">
+        <label><input type="radio" name="gate" value="approve">Approve</label>
+        <label><input type="radio" name="gate" value="reject">Reject</label>
+        <label><input type="radio" name="gate" value="close" checked>Close the terminal</label>
+      </div>
+      <div class="say" aria-live="polite"><span data-if="approve">[mock] payments-api rolled back to v5.3.0</span><span data-if="reject">NOT run. The human rejected it.</span><span data-if="close">Still waiting, nothing was run.</span></div>
+      <p class="note">Messages from the project, shortened. The rollback is a mock, so nothing real changes.</p>
+    </fieldset>
+    <div class="score">
+      <strong>20/30</strong>
+      <p>on ops questions I hadn’t tuned it for, up from 12 after I rewrote one tool description. The database tool on its own gets 21. It also passes all 20 of its end-to-end cases, but I fixed it using those, so this is the fairer number.</p>
+    </div>
+  </section>
+
+  <section class="band parts">
+    <h2>I built and measured each part of that agent</h2>
+    <div class="part">
+      <div><h3>Finding the right runbook</h3><p>At 3 a.m. people type what they see, not the alert’s exact name. Combining keyword and meaning search, then reranking, finds the right page more often.</p><p><a class="more" href="https://github.com/kirubakarankan/sre-hybrid-rag">See runbook search</a></p></div>
+      <div>
+        <ul class="bars">
+          <li>Keywords only<div><i style="--v:.5"></i><b>50%</b></div></li>
+          <li>Meaning only<div><i style="--v:.63"></i><b>63%</b></div></li>
+          <li>Both<div><i style="--v:.73"></i><b>73%</b></div></li>
+          <li class="best">Both, reranked<div><i style="--v:.77"></i><b>77%</b></div></li>
+        </ul>
+        <p class="note">Right runbook in the top five results, over 30 test questions.</p>
+      </div>
+    </div>
+    <div class="part flip">
+      <div><h3>Answering repeat questions fast</h3><p>Ten people paged for one alert ask the same thing ten ways. This cache recognizes the question and skips half of the model calls. It gave a wrong match for 3% of different questions.</p><p><a class="more" href="https://github.com/kirubakarankan/llm-semantic-cache">See the answer cache</a></p></div>
+      <div>
+        <ul class="bars">
+          <li>Asking the model<div><i style="--v:1"></i><b>2.27 s</b></div></li>
+          <li class="best">From the cache<div><i style="--v:.0062"></i><b>0.014 s</b></div></li>
+        </ul>
+        <p class="note">Median times, drawn to scale. Savings and wrong matches are from 60 labelled question pairs.</p>
+      </div>
+    </div>
+    <div class="part">
+      <div><h3>Keeping the database safe</h3><p>You ask in plain English and a local model writes the SQL. A guard checks every query first, and it blocks all 46 attacks in the test suite. The answers themselves are right for 21 of 30 questions.</p><p><a class="more" href="https://github.com/kirubakarankan/safe-text-to-sql">See the SQL guard</a></p></div>
+      <div class="say sql"><b>Asked:</b> Delete all resolved incidents
+<b>Model wrote:</b> DELETE FROM incidents
+WHERE resolved_at IS NOT NULL
+<span>Refused: only SELECT is allowed</span></div>
+    </div>
+  </section>
+
+  <section class="band home">
+    <h2>At home, the voice assistant runs on a Raspberry Pi</h2>
+    <div>
+      <p>Speech, language model and home automation all run on one Raspberry Pi 5, without a cloud service. The containers are managed by systemd, and the setup is in Git like any other platform.</p>
+      <p>Connecting it to JARVIS, an open-source voice assistant, exposed two problems. I sent a fix for one and a local speech option for the other. Both pull requests are open.</p>
+      <p><a class="more" href="https://github.com/kirubakarankan/homelab">See the homelab setup</a></p>
+    </div>
+    <ol aria-label="How a spoken request is handled">
+      <li><b>Whisper</b>turns speech into text</li>
+      <li><b>Qwen 2.5 on Ollama</b>works out what I want</li>
+      <li><b>Home Assistant</b>does it</li>
+      <li><b>Piper</b>says the answer out loud</li>
+    </ol>
+  </section>
+
+  <section class="band jobs" id="experience">
+    <h2>11+ years, from testing software to running platforms</h2>
+    <ol>
+      <li><time>2022 to now</time><div><h3>Elsevier</h3><p class="soft">Senior Systems Engineer II, Amsterdam</p></div><p>Production AWS and EKS, Terraform, networking, databases, on-call and AI agents for operations. This is my third role here. I also mentor teammates and share what I learn at industry conferences.</p></li>
+      <li><time>2021 to 2022</time><div><h3>S&amp;P Dow Jones Indices</h3><p class="soft">Senior Infrastructure Engineer</p></div><p>Infrastructure for 12+ live applications. I built Jenkins pipelines to provision and patch servers and databases, wrote CloudFormation stacks, and fixed security findings.</p></li>
+      <li><time>2017 to 2021</time><div><h3>SQS Group, now Expleo</h3><p class="soft">Cloud Engineer</p></div><p>AWS for Union Bank of the Philippines: Terraform with auto scaling, application servers managed by Ansible, access roles and backups.</p></li>
+      <li><time>2015 to 2017</time><div><h3>Accenture</h3><p class="soft">Associate Software Engineer</p></div><p>Test automation frameworks for First Data, using Java, Cucumber, REST APIs and Jenkins.</p></li>
+      <li><time>2011 to 2014</time><div><h3>Anna University, Chennai</h3><p class="soft">BSc in Information Technology</p></div></li>
+    </ol>
+  </section>
+
+  <section class="band tools" id="tools">
+    <h2>Tools I work with</h2>
+    <dl>
+      <div><dt>Cloud and containers</dt><dd class="soft">AWS, EKS, Kubernetes, Helm, Karpenter, KEDA, Docker, Podman</dd></div>
+      <div><dt>Infrastructure as code</dt><dd class="soft">Terraform, CloudFormation, Ansible, Cloud Custodian</dd></div>
+      <div><dt>Delivery</dt><dd class="soft">GitHub Actions, Argo Rollouts, Jenkins, Python, Shell</dd></div>
+      <div><dt>Networking</dt><dd class="soft">VPC, Transit Gateway, Route 53, Cloudflare</dd></div>
+      <div><dt>Monitoring</dt><dd class="soft">New Relic, Prometheus, OpenTelemetry, Datadog, CloudWatch</dd></div>
+      <div><dt>AI for operations</dt><dd class="soft">MCP servers, Amazon Bedrock, LangGraph, Langfuse, Ollama, Claude Code</dd></div>
+    </dl>
+  </section>
+
+  <section class="band end" id="contact">
+    <h2>Get in touch</h2>
+    <div>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/kirubakaran-kannan">linkedin.com/in/kirubakaran-kannan</a></li>
+        <li><a href="mailto:kirubakaran.kannan1@gmail.com">kirubakaran.kannan1@gmail.com</a></li>
+        <li><a href="https://github.com/kirubakarankan">github.com/kirubakarankan</a></li>
+      </ul>
+      <p>I speak Tamil, English and some Dutch.</p>
+    </div>
+  </section>
+</main>
+<script>
+const t = document.getElementById("t"), $ = id => document.getElementById(id);
+t.addEventListener("input", () => {
+  const s = +t.value, x = 70 + s * 5.75;
+  $("sec").textContent = s + (s === 1 ? " second" : " seconds");
+  $("now").setAttribute("d", `M${x} 8V280`);
+  $("bad").textContent = s < 30 ? "Has 20% of the traffic. The checks are collecting data."
+    : s < 47 ? "Has 20% of the traffic. The checks are looking at its errors."
+    : "Rolled back after 47 seconds. All traffic is on the old version.";
+  $("good").textContent = s < 60 ? "Has 20% of the traffic while the checks run."
+    : s < 120 ? "Passed so far, so it has 50% of the traffic."
+    : s < 150 ? "Passed so far, so it has 80% of the traffic."
+    : "Fully released, with 100% of the traffic.";
+});
+</script>
+</body>
+</html>
