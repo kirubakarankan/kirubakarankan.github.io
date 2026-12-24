@@ -235,8 +235,8 @@ h1{font-size:clamp(2.7rem,5.5vw,5.75rem);line-height:.98;letter-spacing:-.035em;
   <section class="band about" id="about">
     <h2>I like automation that knows when to stop</h2>
     <div>
-      <p>A bad release should undo itself. An AI agent should ask first. That’s how I try to build things, whether it’s for a production platform at work or a project I run at home on a Raspberry Pi.</p>
-      <p>I started in test automation in 2015 and moved to cloud infrastructure in 2017. These days I work on production AWS at Elsevier in Amsterdam, which means Kubernetes, Terraform, networking, databases and a place on the on-call rotation. I live with what I build.</p>
+      <p>I think a bad release should undo itself, and an AI agent should ask before it changes anything. I try to build things that way at work and in my own projects.</p>
+      <p>I started in test automation in 2015 and moved to cloud infrastructure in 2017. These days I work on production AWS at Elsevier in Amsterdam: Kubernetes, Terraform, networking and databases. I’m on call too, so I live with what I build.</p>
       <p>When something breaks, I lead it through root cause, fix and post-mortem. Then I tune the alert, write the runbook or automate the fix, because I don’t want to see the same problem twice.</p>
     </div>
   </section>
@@ -251,7 +251,7 @@ h1{font-size:clamp(2.7rem,5.5vw,5.75rem);line-height:.98;letter-spacing:-.035em;
       <article class="t-helm"><h3>One Helm chart, many applications</h3>
         <svg viewBox="0 0 320 130" aria-hidden="true"><g fill="none" stroke="#f8a468" stroke-width="2.5"><path d="M92 65H150M150 65C185 65 180 19 214 19M150 65H214M150 65C185 65 180 111 214 111"/></g><rect y="37" width="92" height="56" rx="10" fill="#f8a468"/><text x="46" y="72" text-anchor="middle" font-size="20" font-weight="700" fill="#141b2e">Helm</text><g fill="#fff"><rect x="214" y="2" width="34" height="34" rx="8"/><rect x="250" y="2" width="34" height="34" rx="8" opacity=".75"/><rect x="286" y="2" width="34" height="34" rx="8" opacity=".5"/><rect x="214" y="48" width="34" height="34" rx="8"/><rect x="250" y="48" width="34" height="34" rx="8" opacity=".75"/><rect x="286" y="48" width="34" height="34" rx="8" opacity=".5"/><rect x="214" y="94" width="34" height="34" rx="8"/><rect x="250" y="94" width="34" height="34" rx="8" opacity=".75"/><rect x="286" y="94" width="34" height="34" rx="8" opacity=".5"/></g></svg>
         <p>I wrote a generic chart and the GitHub Actions pipeline around it, so different applications ship the same way.</p></article>
-      <article class="t-data"><h3>Database upgrades with <span>no downtime</span></h3><p>That covers production PostgreSQL on RDS and DynamoDB. I also designed and worked on disaster recovery programs.</p></article>
+      <article class="t-data"><h3>Database upgrades with <span>no downtime</span></h3><p>I’ve done these for production PostgreSQL on RDS and for DynamoDB. I’ve also designed and worked on disaster recovery programs.</p></article>
       <article class="t-cost"><h3>Lower compute cost</h3><p>I right-sized EKS and EC2, automated instance rotation, and used Karpenter and KEDA so capacity follows demand.</p></article>
       <article class="t-noise"><h3>Less alert noise</h3><p>I worked with platform and application teams on SLIs, thresholds, error budgets and escalation paths.</p></article>
       <article class="t-tf"><h3>Every cloud resource in Terraform</h3><p>I deployed production on EKS from scratch, with reusable modules, networks across accounts, and company rules enforced by Cloud Custodian.</p></article>
@@ -261,7 +261,7 @@ h1{font-size:clamp(2.7rem,5.5vw,5.75rem);line-height:.98;letter-spacing:-.035em;
   <section class="band release" id="projects">
     <div>
       <h2>A broken release that rolls itself back in 47 seconds</h2>
-      <p>I built this pipeline with Argo Rollouts and Prometheus. A new version starts with 20% of the traffic while its errors and response times are checked. The broken one never gets further.</p>
+      <p>I built this pipeline with Argo Rollouts and Prometheus. A new version starts with 20% of the traffic while its errors and response times are checked. A broken version never gets past that 20%.</p>
       <p><a class="more" href="https://github.com/kirubakarankan/deployment_pipeline">See the deployment pipeline on GitHub</a></p>
     </div>
     <div class="chart">
@@ -281,13 +281,13 @@ h1{font-size:clamp(2.7rem,5.5vw,5.75rem);line-height:.98;letter-spacing:-.035em;
       <div class="play"><button type="button" id="play">Play the release</button><label for="t">or drag: <span id="sec">47 seconds</span></label></div>
       <input id="t" type="range" min="0" max="160" value="47">
     </div>
-    <p class="note">The rollback time is from a recorded local run with 29% errors against a 5% limit. The healthy steps follow the configured pauses. A blue-green version stops the same release in 53 seconds, before any user reaches it. GitHub Actions repeats both tests on a temporary cluster.</p>
+    <p class="note">The rollback time is from a recorded local run with 29% errors against a 5% limit. The healthy line is drawn from the configured pauses. A blue-green version stops the same release in 53 seconds, before any user reaches it. GitHub Actions repeats both tests on a temporary cluster.</p>
   </section>
 
   <section class="band agent">
     <div>
       <h2>An on-call agent that can’t act without approval</h2>
-      <p>It reads runbooks, looks up deploys and proposes a rollback. Then it waits. The model can suggest anything, but ordinary code decides what may run, and a person says yes or no.</p>
+      <p>It reads runbooks, looks up deploys and proposes a rollback, then waits for an answer. The model can suggest anything, but ordinary code decides what may run, and a person says yes or no.</p>
       <p>If the program crashes while it’s waiting, the request is still there when it comes back.</p>
       <p><a class="more" href="https://github.com/kirubakarankan/sre-copilot-agents">See the on-call agent on GitHub</a></p>
     </div>
@@ -306,14 +306,14 @@ to_version: v5.3.0</div>
     </fieldset>
     <div class="score">
       <strong>20/30</strong>
-      <p>on ops questions I hadn’t tuned it for, up from 12 after I rewrote one tool description. The database tool on its own gets 21. It also passes all 20 of its end-to-end cases, but I fixed it using those, so this is the fairer number.</p>
+      <p>on ops questions I hadn’t tuned it for, up from 12 after I rewrote one tool description. The database tool on its own gets 21. The agent also passes all 20 of its end-to-end cases, but I fixed it using those, so 20 out of 30 is the fairer number.</p>
     </div>
   </section>
 
   <section class="band parts">
     <h2>I built and measured each part of that agent</h2>
     <div class="part">
-      <div><h3>Finding the right runbook</h3><p>At 3 a.m. people type what they see, not the alert’s exact name. Combining keyword and meaning search, then reranking, finds the right page more often.</p><p><a class="more" href="https://github.com/kirubakarankan/sre-hybrid-rag">See runbook search</a></p></div>
+      <div><h3>Finding the right runbook</h3><p>At 3 a.m. people type what they see, not the alert’s exact name. Searching by keyword and by meaning, then reranking the results, finds the right page more often.</p><p><a class="more" href="https://github.com/kirubakarankan/sre-hybrid-rag">See runbook search</a></p></div>
       <div>
         <ul class="bars">
           <li>Keywords only<div><i style="--v:.5"></i><b>50%</b></div></li>
@@ -325,7 +325,7 @@ to_version: v5.3.0</div>
       </div>
     </div>
     <div class="part flip">
-      <div><h3>Answering repeat questions fast</h3><p>Ten people paged for one alert ask the same thing ten ways. This cache recognizes the question and skips half of the model calls. It gave a wrong match for 3% of different questions.</p><p><a class="more" href="https://github.com/kirubakarankan/llm-semantic-cache">See the answer cache</a></p></div>
+      <div><h3>Answering repeat questions fast</h3><p>Ten people paged for one alert ask the same thing ten ways. This cache recognizes the question and skips half of the model calls. It wrongly matched 3% of the pairs that meant different things.</p><p><a class="more" href="https://github.com/kirubakarankan/llm-semantic-cache">See the answer cache</a></p></div>
       <div>
         <ul class="bars">
           <li>Asking the model<div><i style="--v:1"></i><b>2.27 s</b></div></li>
@@ -335,7 +335,7 @@ to_version: v5.3.0</div>
       </div>
     </div>
     <div class="part">
-      <div><h3>Keeping the database safe</h3><p>You ask in plain English and a local model writes the SQL. A guard checks every query first, and it blocks all 46 attacks in the test suite. The answers themselves are right for 21 of 30 questions.</p><p><a class="more" href="https://github.com/kirubakarankan/safe-text-to-sql">See the SQL guard</a></p></div>
+      <div><h3>Keeping the database safe</h3><p>You ask in plain English and a local model writes the SQL. A guard checks every query first, and it blocks all 46 attacks in the test suite. The model gets 21 of 30 questions right.</p><p><a class="more" href="https://github.com/kirubakarankan/safe-text-to-sql">See the SQL guard</a></p></div>
       <div class="say sql"><b>Asked:</b> Delete all resolved incidents
 <b>Model wrote:</b> DELETE FROM incidents
 WHERE resolved_at IS NOT NULL
@@ -346,8 +346,8 @@ WHERE resolved_at IS NOT NULL
   <section class="band home">
     <h2>At home, the voice assistant runs on a Raspberry Pi</h2>
     <div>
-      <p>Speech, language model and home automation all run on one Raspberry Pi 5, without a cloud service. The containers are managed by systemd, and the setup is in Git like any other platform.</p>
-      <p>Connecting it to JARVIS, an open-source voice assistant, exposed two problems. I sent a fix for one and a local speech option for the other. Both pull requests are open.</p>
+      <p>Speech, the language model and home automation all run on one Raspberry Pi 5, without a cloud service. The containers run under systemd, and I keep the setup in Git like I would for any other platform.</p>
+      <p>When I connected it to JARVIS, an open-source voice assistant, I found two problems. I sent a fix for one and a local speech option for the other. Both pull requests are open.</p>
       <p><a class="more" href="https://github.com/kirubakarankan/homelab">See the homelab setup</a></p>
     </div>
     <ol aria-label="How a spoken request is handled">
