@@ -342,7 +342,7 @@ WHERE resolved_at IS NOT NULL
 <span>Refused: only SELECT is allowed</span></div>
     </div>
     <div class="part flip">
-      <div><h3>Sorting alerts first</h3><p>I fine-tuned a small open model to say how bad an alert is and which area it belongs to. On severity alone it only ties with keyword rules, but it misses 11 critical alerts where the rules miss 23.</p><p><a class="more" href="https://github.com/kirubakarankan/lora-alert-triage">See the alert triage</a></p></div>
+      <div><h3>Sorting alerts first</h3><p>I fine-tuned a small open model to say how bad an alert is and which area it belongs to. On severity alone it only ties with keyword rules: it misses 11 critical alerts where the rules miss 23, but raises 30 false alarms where they raise 18.</p><p><a class="more" href="https://github.com/kirubakarankan/lora-alert-triage">See the alert triage</a></p></div>
       <div>
         <ul class="bars">
           <li>Keyword rules<div><i style="--v:.178"></i><b>27</b></div></li>
