@@ -311,7 +311,7 @@ to_version: v5.3.0</div>
   </section>
 
   <section class="band parts">
-    <h2>I built and measured each part of that agent</h2>
+    <h2>I built and measured the parts around that agent</h2>
     <div class="part">
       <div><h3>Finding the right runbook</h3><p>At 3 a.m. people type what they see, not the alert’s exact name. Searching by keyword and by meaning, then reranking the results, finds the right page more often.</p><p><a class="more" href="https://github.com/kirubakarankan/sre-hybrid-rag">See runbook search</a></p></div>
       <div>
@@ -340,6 +340,25 @@ to_version: v5.3.0</div>
 <b>Model wrote:</b> DELETE FROM incidents
 WHERE resolved_at IS NOT NULL
 <span>Refused: only SELECT is allowed</span></div>
+    </div>
+    <div class="part flip">
+      <div><h3>Sorting alerts first</h3><p>I fine-tuned a small open model to say how bad an alert is and which area it belongs to. On severity alone it only ties with keyword rules, but it misses 11 critical alerts where the rules miss 23.</p><p><a class="more" href="https://github.com/kirubakarankan/lora-alert-triage">See the alert triage</a></p></div>
+      <div>
+        <ul class="bars">
+          <li>Keyword rules<div><i style="--v:.178"></i><b>27</b></div></li>
+          <li>Before tuning<div><i style="--v:.428"></i><b>65</b></div></li>
+          <li>Rules and untuned<div><i style="--v:.526"></i><b>80</b></div></li>
+          <li class="best">Fine-tuned<div><i style="--v:.559"></i><b>85</b></div></li>
+        </ul>
+        <p class="note">Alerts with severity and area both right, out of 152 from services it never trained on. The third bar takes severity from the rules and area from the untuned model. The gap between 80 and 85 could be chance.</p>
+      </div>
+    </div>
+    <div class="part">
+      <div><h3>Catching a change that breaks it</h3><p>I turned the agent’s own traces into regression tests and wrote some more by hand, 40 in all. The agent passes 24. With one old tool description put back it passes 21, and the check names the three questions that broke.</p><p><a class="more" href="https://github.com/kirubakarankan/evals-from-traces">See the regression tests</a></p></div>
+      <div class="say sql">21/40 cases pass, the baseline is 24
+<b>REGRESSION</b>
+What is the title of the open incident on notifications?
+<span>the SQL never mentions notifications</span></div>
     </div>
   </section>
 
